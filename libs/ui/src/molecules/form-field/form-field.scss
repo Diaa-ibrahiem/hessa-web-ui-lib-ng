@@ -1,0 +1,41 @@
+@use '../../../tokens/typography' as hs;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hs-space-6);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hs-space-8);
+  @include hs.type('body-sm');
+}
+
+.label {
+  @include hs.type('body', $weight: 'semibold');
+}
+
+.required {
+  margin-inline-start: 2px;
+  color: var(--hs-color-danger);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--hs-space-12);
+  @include hs.type('small');
+  color: var(--hs-color-ink-muted);
+}
+
+.error {
+  color: var(--hs-color-danger);
+}
+
+.count {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}

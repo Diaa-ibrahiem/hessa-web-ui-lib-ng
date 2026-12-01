@@ -1,0 +1,32 @@
+// Brand + semantic palette. Every key becomes `--hs-color-<key>`.
+$colors: (
+  'primary': #0f3b39,
+  'primary-hover': #1f7a6f,
+  'primary-soft': #1e5250,
+  'on-primary': #ffffff,
+  'on-primary-muted': #d6e6e3,
+
+  'accent': #f2a541,
+  'accent-hover': #e8962c,
+  'on-accent': #0f3b39,
+
+  'ink': #1b2b2a,
+  'ink-muted': #4a5b5a,
+  'ink-faint': #8fb0ac,
+
+  'surface': #ffffff,
+  'surface-subtle': #f6faf9,
+  'surface-muted': #eef5f4,
+
+  'border': #dce7e5,
+  'border-strong': #c9d9d6,
+
+  'success': #145c52,
+  'success-bg': #ddf2ec,
+  'warning': #7a4b0b,
+  'warning-bg': #fdf1de,
+  'danger': #9b2c14,
+  'danger-bg': #fbe4dd,
+  'info': #1d4f7a,
+  'info-bg': #e3eef8,
+);

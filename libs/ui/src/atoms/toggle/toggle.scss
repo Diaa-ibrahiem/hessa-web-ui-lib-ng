@@ -1,0 +1,70 @@
+@use '../../../tokens/typography' as hs;
+
+:host {
+  display: inline-flex;
+}
+
+label {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--hs-space-12);
+  @include hs.type('body');
+  cursor: pointer;
+
+  &.is-reversed {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+}
+
+input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  background: var(--hs-color-border-strong);
+  border-radius: var(--hs-radius-pill);
+  transition: background-color var(--hs-duration) var(--hs-ease);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 18px;
+    height: 18px;
+    background: var(--hs-color-surface);
+    border-radius: 50%;
+    box-shadow: var(--hs-shadow-sm);
+    transition: translate var(--hs-duration) var(--hs-ease);
+  }
+}
+
+input:checked + .track {
+  background: var(--hs-color-primary);
+
+  &::after {
+    translate: 20px;
+  }
+}
+
+:host-context([dir='rtl']) input:checked + .track::after {
+  translate: -20px;
+}
+
+input:focus-visible + .track {
+  box-shadow: var(--hs-focus-ring);
+}
+
+input:disabled ~ * {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

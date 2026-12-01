@@ -1,0 +1,193 @@
+@use '../../../tokens/typography' as hs;
+
+:host {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--hs-space-8);
+  width: 320px;
+  max-width: 100%;
+  padding: var(--hs-space-12);
+  background: var(--hs-color-surface);
+  border: 1px solid var(--hs-color-border);
+  border-radius: var(--hs-radius-lg);
+}
+
+:host(.is-disabled) {
+  opacity: 0.6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--hs-space-4);
+}
+
+.nav,
+.period {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hs-space-4);
+  height: 36px;
+  padding: 0 var(--hs-space-8);
+  font: inherit;
+  color: var(--hs-color-ink);
+  background: none;
+  border: 0;
+  border-radius: var(--hs-radius-sm);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--hs-color-surface-muted);
+  }
+
+  &:disabled {
+    color: var(--hs-color-ink-faint);
+    cursor: not-allowed;
+  }
+}
+
+.nav {
+  width: 36px;
+  padding: 0;
+}
+
+.period {
+  flex: 1;
+  @include hs.type('body', $weight: 'semibold');
+  color: var(--hs-color-primary);
+}
+
+.caret {
+  color: var(--hs-color-ink-muted);
+  transition: transform var(--hs-duration) var(--hs-ease);
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.grid {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+th {
+  padding-block: var(--hs-space-4) var(--hs-space-8);
+  @include hs.type('small', $weight: 'medium');
+  color: var(--hs-color-ink-muted);
+}
+
+.cell {
+  position: relative;
+  padding: 2px 0;
+  text-align: center;
+  cursor: pointer;
+
+  &:focus-visible {
+    box-shadow: none;
+  }
+
+  // Range band behind the circles; the ends only fill their inner half.
+  &.in-band::before,
+  &.band-start::before,
+  &.band-end::before {
+    position: absolute;
+    inset: 2px 0;
+    content: '';
+    background: color-mix(in srgb, var(--hs-color-primary-hover) 14%, transparent);
+  }
+
+  &.band-start::before {
+    inset-inline-start: 50%;
+  }
+
+  &.band-end::before {
+    inset-inline-end: 50%;
+  }
+}
+
+.num {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  @include hs.type('body-sm');
+  font-variant-numeric: tabular-nums;
+  border-radius: 50%;
+  transition: background var(--hs-duration) var(--hs-ease);
+
+  .cell:hover:not([aria-disabled], .edge, .outside) & {
+    background: var(--hs-color-surface-muted);
+  }
+
+  .cell:focus-visible & {
+    outline: 2px solid var(--hs-color-primary-hover);
+    outline-offset: 1px;
+  }
+
+  .today & {
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-primary);
+    box-shadow: inset 0 0 0 1px var(--hs-color-primary);
+  }
+
+  .in-band & {
+    color: var(--hs-color-primary);
+  }
+
+  .preview-end & {
+    background: var(--hs-color-surface);
+    box-shadow: inset 0 0 0 1.5px var(--hs-color-primary);
+  }
+
+  .edge & {
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-on-primary);
+    background: var(--hs-color-primary);
+  }
+
+  [aria-disabled] & {
+    color: var(--hs-color-ink-faint);
+    cursor: not-allowed;
+  }
+
+  .outside & {
+    color: var(--hs-color-ink-faint);
+    opacity: 0.6;
+  }
+}
+
+.outside {
+  cursor: default;
+}
+
+// Marker for days with something on them.
+.dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--hs-color-accent);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.periods {
+  .cell {
+    padding: var(--hs-space-4);
+  }
+
+  .num {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--hs-radius-pill);
+  }
+
+  &.years .num {
+    height: 38px;
+  }
+}

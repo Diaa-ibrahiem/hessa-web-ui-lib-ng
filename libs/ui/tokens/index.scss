@@ -1,0 +1,51 @@
+// Single source of truth: Sass maps in, CSS custom properties out.
+// `@use '@hessa/ui/tokens'` gives you the maps; the :root block is emitted once per bundle.
+@forward 'colors';
+@forward 'typography';
+@forward 'spacing';
+@forward 'radius';
+@forward 'shadows';
+
+@use 'colors' as *;
+@use 'typography' as *;
+@use 'spacing' as *;
+@use 'radius' as *;
+@use 'shadows' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --hs-color-#{$name}: #{$value};
+  }
+
+  --hs-font-sans: #{$font-sans};
+  @each $name, $value in $font-weights {
+    --hs-font-#{$name}: #{$value};
+  }
+  @each $name, $value in $font-sizes {
+    --hs-text-#{$name}: #{$value};
+  }
+  @each $name, $value in $line-heights {
+    --hs-leading-#{$name}: #{$value};
+  }
+
+  @each $step in $spacing {
+    --hs-space-#{$step}: #{$step * 1px};
+  }
+
+  @each $name, $value in $radius {
+    --hs-radius-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $shadows {
+    --hs-shadow-#{$name}: #{$value};
+  }
+  --hs-focus-ring: #{$focus-ring};
+
+  --hs-duration: 160ms;
+  --hs-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root:lang(ar),
+[dir='rtl'] {
+  --hs-font-sans: #{$font-arabic};
+}

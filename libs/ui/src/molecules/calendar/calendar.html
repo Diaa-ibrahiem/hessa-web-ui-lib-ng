@@ -1,0 +1,120 @@
+<div class="header">
+  <button
+    type="button"
+    class="nav"
+    [disabled]="isDisabled() || !canGoBack()"
+    [attr.aria-label]="navLabels().previous"
+    (click)="page(-1)"
+  >
+    <hs-icon name="chevron-start" [size]="18" />
+  </button>
+  <button
+    type="button"
+    class="period"
+    [disabled]="isDisabled()"
+    [attr.aria-label]="periodLabel() + ', ' + (view() === 'day' ? text().chooseYear : text().chooseDay)"
+    (click)="toggleView()"
+  >
+    {{ periodLabel() }}
+    <hs-icon class="caret" [class.open]="view() !== 'day'" name="chevron-down" [size]="16" />
+  </button>
+  <button
+    type="button"
+    class="nav"
+    [disabled]="isDisabled() || !canGoForward()"
+    [attr.aria-label]="navLabels().next"
+    (click)="page(1)"
+  >
+    <hs-icon name="chevron-end" [size]="18" />
+  </button>
+</div>
+
+<span class="hs-visually-hidden" aria-live="polite">{{ periodLabel() }}</span>
+
+@if (view() === 'day') {
+  <table
+    class="grid days"
+    role="grid"
+    [attr.aria-label]="periodLabel()"
+    (keydown)="onGridKeydown($event)"
+    (pointerleave)="hovered.set(null)"
+  >
+    <thead>
+      <tr>
+        @for (day of weekdays(); track $index) {
+          <th scope="col" [attr.abbr]="day.long">{{ day.short }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (week of weeks(); track $index) {
+        <tr>
+          @for (cell of week; track cell.key) {
+            @if (cell.outside) {
+              <td role="gridcell" class="cell outside">
+                @if (showOutsideDays()) {
+                  <span class="num" aria-hidden="true">{{ cell.label }}</span>
+                }
+              </td>
+            } @else {
+              <td
+                role="gridcell"
+                class="cell"
+                [class.today]="cell.today"
+                [class.edge]="cell.edge"
+                [class.band-start]="cell.bandStart"
+                [class.band-end]="cell.bandEnd"
+                [class.in-band]="cell.inBand"
+                [class.preview-end]="cell.previewEnd"
+                [attr.tabindex]="cell.active && !isDisabled() ? 0 : -1"
+                [attr.aria-selected]="cell.selected"
+                [attr.aria-disabled]="cell.disabled || null"
+                [attr.aria-current]="cell.today ? 'date' : null"
+                [attr.aria-label]="cell.aria"
+                (click)="select(cell.date)"
+                (pointerenter)="onHover(cell.date)"
+              >
+                <span class="num">
+                  {{ cell.label }}
+                  @if (cell.marked) {
+                    <span class="dot"></span>
+                  }
+                </span>
+              </td>
+            }
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <table
+    class="grid periods"
+    role="grid"
+    [class.years]="view() === 'year'"
+    [attr.aria-label]="periodLabel()"
+    (keydown)="onGridKeydown($event)"
+  >
+    <tbody>
+      @for (row of periods(); track $index) {
+        <tr>
+          @for (cell of row; track cell.key) {
+            <td
+              role="gridcell"
+              class="cell"
+              [class.today]="cell.current"
+              [class.edge]="cell.selected"
+              [attr.tabindex]="cell.active && !isDisabled() ? 0 : -1"
+              [attr.aria-selected]="cell.selected"
+              [attr.aria-disabled]="cell.disabled || null"
+              [attr.aria-label]="cell.aria"
+              (click)="pickPeriod(cell)"
+            >
+              <span class="num">{{ cell.label }}</span>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+}

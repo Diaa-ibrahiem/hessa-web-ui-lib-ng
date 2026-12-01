@@ -1,0 +1,49 @@
+@let t = teacher();
+
+<header>
+  <hs-avatar [name]="t.name" [src]="t.photo" size="lg" />
+  <div class="who">
+    <h3>{{ t.name }}</h3>
+    @if (t.summary) {
+      <p>{{ t.summary }}</p>
+    }
+  </div>
+</header>
+
+@if (t.tags?.length || t.rating) {
+  <div class="tags">
+    @for (tag of t.tags; track tag) {
+      <hs-badge>{{ tag }}</hs-badge>
+    }
+    @if (t.rating) {
+      <hs-badge><hs-icon name="star" [size]="13" />{{ t.rating }}</hs-badge>
+    }
+  </div>
+}
+
+<dl class="facts">
+  <div>
+    <dt>{{ text().price }}</dt>
+    <dd><hs-price-tag [amount]="t.price" [currency]="t.currency ?? 'EGP'" /></dd>
+  </div>
+  @if (t.duration) {
+    <div>
+      <dt>{{ text().duration }}</dt>
+      <dd class="strong">{{ t.duration }}</dd>
+    </div>
+  }
+  @if (t.nextSession) {
+    <div>
+      <dt>{{ text().nextSession }}</dt>
+      <dd>{{ t.nextSession }}</dd>
+    </div>
+  }
+  @if (t.seats) {
+    <div>
+      <dt>{{ text().seats }}</dt>
+      <dd>{{ t.seats }}</dd>
+    </div>
+  }
+</dl>
+
+<button hs-button variant="secondary" block (click)="book.emit(t)">{{ text().action }}</button>

@@ -1,0 +1,26 @@
+@if (label()) {
+  <div class="head">
+    <label class="label" [for]="control()?.id()">
+      {{ label() }}
+      @if (required()) {
+        <span class="required" aria-hidden="true">*</span>
+      }
+    </label>
+    <ng-content select="[hsLabelEnd]" />
+  </div>
+}
+
+<ng-content />
+
+@if (message() || counter()) {
+  <div class="foot">
+    <span [id]="messageId" [class.error]="showError()" [attr.role]="showError() ? 'alert' : null">
+      {{ message() }}
+    </span>
+    @if (counter() && control(); as field) {
+      @if ((field.maxLength?.() ?? -1) > 0) {
+        <span class="count">{{ field.length?.() }} / {{ field.maxLength?.() }}</span>
+      }
+    }
+  </div>
+}

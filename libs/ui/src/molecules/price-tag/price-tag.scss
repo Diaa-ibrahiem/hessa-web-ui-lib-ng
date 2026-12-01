@@ -1,0 +1,34 @@
+@use '../../../tokens/typography' as hs;
+
+:host {
+  --amount: var(--hs-text-xl);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--hs-space-2);
+}
+
+:host([data-size='sm']) {
+  --amount: var(--hs-text-lg);
+}
+
+:host([data-size='lg']) {
+  --amount: var(--hs-text-3xl);
+}
+
+.label {
+  @include hs.type('caption');
+  color: var(--hs-color-ink-muted);
+}
+
+.amount {
+  font-size: var(--amount);
+  line-height: var(--hs-leading-tight);
+  color: var(--hs-color-primary);
+  white-space: nowrap;
+}
+
+.currency {
+  font-size: 0.7em;
+  font-weight: var(--hs-font-semibold);
+}

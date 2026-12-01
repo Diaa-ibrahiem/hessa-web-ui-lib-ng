@@ -1,0 +1,35 @@
+@use '../../../tokens/typography' as hs;
+
+:host {
+  --fg: var(--hs-color-ink);
+  --bg: var(--hs-color-surface-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hs-space-6);
+  padding: var(--hs-space-4) var(--hs-space-10);
+  @include hs.type('small', $weight: 'semibold', $leading: 'snug');
+  white-space: nowrap;
+  color: var(--fg);
+  background: var(--bg);
+  border-radius: var(--hs-radius-pill);
+}
+
+:host([data-tone='brand']) {
+  --fg: var(--hs-color-on-primary);
+  --bg: var(--hs-color-primary);
+}
+
+@each $tone in (success, warning, danger, info) {
+  :host([data-tone='#{$tone}']) {
+    --fg: var(--hs-color-#{$tone});
+    --bg: var(--hs-color-#{$tone}-bg);
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}

@@ -1,0 +1,58 @@
+@use '../../../tokens/typography' as hs;
+
+// Shared look for checkbox + radio: a native input stays focusable, the box is drawn.
+label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hs-space-10);
+  @include hs.type('body');
+  cursor: pointer;
+}
+
+input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: transparent;
+  background: var(--hs-color-surface);
+  border: 1.5px solid var(--hs-color-border-strong);
+  border-radius: 6px;
+  transition:
+    background-color var(--hs-duration) var(--hs-ease),
+    border-color var(--hs-duration) var(--hs-ease);
+
+  svg {
+    width: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+input:checked + .box,
+input:indeterminate + .box {
+  color: var(--hs-color-on-primary);
+  background: var(--hs-color-primary);
+  border-color: var(--hs-color-primary);
+}
+
+input:focus-visible + .box {
+  box-shadow: var(--hs-focus-ring);
+}
+
+input:disabled ~ * {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

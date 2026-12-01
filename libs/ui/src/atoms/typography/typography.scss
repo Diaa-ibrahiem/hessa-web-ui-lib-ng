@@ -1,0 +1,83 @@
+@use 'sass:map';
+@use '../../../tokens/typography' as hs;
+
+// The host is layout-transparent; the inner semantic element carries the styles.
+:host {
+  display: contents;
+}
+
+.text {
+  margin: 0;
+  color: var(--hs-color-ink);
+  overflow-wrap: break-word;
+}
+
+// Every role comes from the shared type scale (tokens/_typography.scss).
+@each $name, $_ in hs.$type-scale {
+  :host([data-variant='#{$name}']) .text {
+    @include hs.type($name, $color: true);
+  }
+}
+
+// No variant (a bare span): inherit everything from the surrounding text.
+:host(:not([data-variant])) .text {
+  color: inherit;
+}
+
+@each $weight, $_ in hs.$font-weights {
+  :host([data-weight='#{$weight}']) .text {
+    font-weight: var(--hs-font-#{$weight});
+  }
+}
+
+$tones: (
+  'default': 'ink',
+  'muted': 'ink-muted',
+  'faint': 'ink-faint',
+  'primary': 'primary',
+  'success': 'success',
+  'warning': 'warning',
+  'danger': 'danger',
+  'info': 'info',
+);
+
+// Only override the variant's color when a tone is set explicitly (not 'default').
+@each $tone, $color in map.remove($tones, 'default') {
+  :host([data-tone='#{$tone}']) .text {
+    color: var(--hs-color-#{$color});
+  }
+}
+
+:host([data-tone='inherit']) .text {
+  color: inherit;
+}
+
+:host([data-align='start']) .text {
+  text-align: start;
+}
+
+:host([data-align='center']) .text {
+  text-align: center;
+}
+
+:host([data-align='end']) .text {
+  text-align: end;
+}
+
+:host([data-clamp='single']) .text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:host([data-clamp='single']) span.text {
+  display: block;
+}
+
+:host([data-clamp='multi']) .text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--hs-lines);
+  line-clamp: var(--hs-lines);
+}

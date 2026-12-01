@@ -1,0 +1,223 @@
+<main class="page">
+  <section class="hero">
+    <hs-badge tone="warning">Good evening, Ahmed · Secondary 3</hs-badge>
+    <h1>Find the right teacher for every subject</h1>
+    <hs-search-bar raised buttonLabel="Search" placeholder="Teacher name or topic" [(query)]="query" (search)="lastSearch.set($event)">
+      <select hsInput aria-label="Grade" class="grade">
+        <option>Secondary 3</option>
+        <option>Secondary 2</option>
+      </select>
+    </hs-search-bar>
+    @if (lastSearch()) {
+      <p class="muted">Searched for “{{ lastSearch() }}”</p>
+    }
+    <div class="row">
+      @for (s of subjects; track s) {
+        <button hs-chip [selected]="s === subject()" (click)="subject.set(s)">{{ s }}</button>
+      }
+    </div>
+  </section>
+
+  <h2>Atoms</h2>
+  <section class="card">
+    <div class="row">
+      <button hs-button>Log in</button>
+      <button hs-button variant="secondary"><hs-icon name="plus" />New session</button>
+      <button hs-button variant="outline">Export CSV</button>
+      <button hs-button variant="ghost">Cancel</button>
+      <button hs-button variant="danger" size="sm">End session</button>
+      <button hs-button loading>Saving</button>
+      <button hs-button disabled>Disabled</button>
+    </div>
+    <div class="row">
+      <hs-badge>Neutral</hs-badge>
+      <hs-badge tone="brand">Brand</hs-badge>
+      <hs-badge tone="success">Active</hs-badge>
+      <hs-badge tone="warning">Flagged</hs-badge>
+      <hs-badge tone="danger" dot>Live</hs-badge>
+      <hs-badge tone="info">Upcoming</hs-badge>
+    </div>
+    <div class="row">
+      <hs-avatar name="Ahmed Mostafa" size="sm" />
+      <hs-avatar name="Ms. Basma Hassan" />
+      <hs-avatar name="Karim El-Sayed" size="lg" />
+      <hs-avatar name="Mr. Tarek Abdelaziz" size="xl" ring />
+    </div>
+    <div class="row">
+      <hs-checkbox [(value)]="remember">Keep me logged in on this device</hs-checkbox>
+      <hs-toggle [(value)]="reminders">Session reminders</hs-toggle>
+      <hs-radio-group orientation="horizontal" [(value)]="classSize">
+        <hs-radio value="large">Large live class</hs-radio>
+        <hs-radio value="small">Small group</hs-radio>
+      </hs-radio-group>
+    </div>
+    <p class="muted">remember={{ remember() }} · reminders={{ reminders() }} · size={{ classSize() }}</p>
+    <hs-progress [value]="62" label="Profile completion" showValue />
+    <hs-progress [value]="30" tone="accent" label="Seats sold" />
+  </section>
+
+  <h2>Typography</h2>
+  <section class="card">
+    <hs-typography as="h1">Heading 1 · Find the right teacher</hs-typography>
+    <hs-typography as="h2">Heading 2 · Upcoming sessions</hs-typography>
+    <hs-typography as="h3">Heading 3 · Calculus</hs-typography>
+    <hs-typography as="h4">Heading 4 · Limits and continuity</hs-typography>
+    <hs-typography as="h5">Heading 5 · Lesson notes</hs-typography>
+    <hs-typography as="h6">Heading 6 · Attachments</hs-typography>
+    <hs-typography variant="body-lg">Body large · Join a live class with up to 500 students and ask questions in real time.</hs-typography>
+    <hs-typography>Body · Sessions are recorded and stay in your library for 30 days.</hs-typography>
+    <hs-typography variant="body-sm" tone="muted">Body small, muted · Prices include VAT.</hs-typography>
+    <hs-typography variant="overline">Overline · New this week</hs-typography>
+    <hs-typography variant="caption">Caption · Last updated 2 hours ago</hs-typography>
+    <hs-typography as="h2" variant="h5" tone="success">An h2 element styled as h5, success tone</hs-typography>
+    <hs-typography>
+      A paragraph with an inline <hs-typography as="span" weight="bold" tone="primary">bold primary span</hs-typography> inside it.
+    </hs-typography>
+    <div class="clamp">
+      <hs-typography [lines]="2">
+        Clamped to two lines · Mr. Tarek has taught secondary mathematics for twelve years, preparing students for the
+        Thanaweya Amma exams with weekly live classes, recorded revisions, practice sheets and monthly mock exams across
+        every unit of the curriculum.
+      </hs-typography>
+    </div>
+  </section>
+
+  <h2>Molecules</h2>
+  <section class="card grid">
+    <form [formGroup]="form" class="stack">
+      <hs-form-field label="Display name" required error="Your name is required">
+        <input hsInput formControlName="name" autocomplete="name" />
+      </hs-form-field>
+      <hs-form-field label="Headline" hint="One line students see under your name" error="Add a headline" counter>
+        <input hsInput formControlName="headline" maxlength="60" />
+      </hs-form-field>
+      <hs-form-field label="Grade" required error="Choose a grade">
+        <hs-dropdown [options]="grades" formControlName="grade" placeholder="Choose a grade" />
+      </hs-form-field>
+      <hs-form-field label="Subject" hint="Searchable, with icons and descriptions">
+        <hs-dropdown [options]="subjectOptions" [(value)]="pickedSubject" searchable searchPlaceholder="Filter subjects" />
+      </hs-form-field>
+      <hs-form-field label="Subjects you teach" hint="Multi-select with search">
+        <hs-dropdown multiple searchable [options]="subjectOptions" [(value)]="pickedSubjects" placeholder="Pick subjects" />
+      </hs-form-field>
+      <hs-form-field label="Available days" required error="Pick at least one day">
+        <hs-dropdown multiple [maxTags]="3" [options]="days" formControlName="days" placeholder="Pick days" />
+      </hs-form-field>
+      <p class="muted">
+        grade={{ form.controls.grade.value ?? '—' }} · subject={{ pickedSubject() ?? '—' }} ·
+        subjects=[{{ pickedSubjects().join(', ') }}] · days=[{{ form.controls.days.value.join(', ') }}]
+      </p>
+      <hs-form-field label="Teaches from">
+        <select hsInput formControlName="city">
+          <option>Cairo</option>
+          <option>Giza</option>
+          <option>Alexandria</option>
+        </select>
+      </hs-form-field>
+      <hs-form-field label="Password">
+        <a hsLabelEnd href="#">Forgot password?</a>
+        <input hsInput type="password" value="secret" />
+      </hs-form-field>
+    </form>
+
+    <div class="stack">
+      <h3>Enter your log-in code</h3>
+      <hs-otp-input [formControl]="form.controls.code" (completed)="otpDone.set($event)" />
+      <p class="muted">value="{{ form.controls.code.value }}" · completed={{ otpDone() || '—' }}</p>
+
+      <div class="stats">
+        <hs-stat-card label="Students" value="48,210" note="+6.2% vs September" trend="up" />
+        <hs-stat-card label="Flagged" value="7" note="2 need action today" trend="down" />
+      </div>
+      <div class="row">
+        <hs-price-tag [amount]="180" label="Per session" />
+        <hs-price-tag [amount]="12450" size="lg" label="Available" />
+      </div>
+      <hs-tabs [items]="tabs" [(active)]="tab" />
+      <hs-tabs [items]="tabs" [(active)]="tab" variant="pill" />
+      <p class="muted">tab={{ tab() }}</p>
+    </div>
+  </section>
+
+  <h2>Dates</h2>
+  <section class="card grid">
+    <div class="stack">
+      <h3>Calendar</h3>
+      <hs-calendar
+        [(value)]="sessionDate"
+        [min]="today"
+        [max]="maxDate"
+        [dateFilter]="noFridays"
+        [marked]="sessionDays"
+        ariaLabel="Session date"
+      />
+      <p class="muted">Next 90 days, no Fridays, dots on session days · value={{ describe(sessionDate()) }}</p>
+    </div>
+    <div class="stack">
+      <h3>Range</h3>
+      <hs-calendar mode="range" [(value)]="period" ariaLabel="Holiday" />
+      <p class="muted">value={{ describe(period()) }}</p>
+    </div>
+    <form [formGroup]="form" class="stack">
+      <h3>Datepicker</h3>
+      <hs-form-field label="Start date" required error="Pick a start date" hint="Reactive form control">
+        <hs-datepicker formControlName="startDate" [min]="today" [dateFilter]="noFridays" clearable />
+      </hs-form-field>
+      <hs-form-field label="Trip" hint="Range, custom format">
+        <hs-datepicker
+          mode="range"
+          clearable
+          [(value)]="trip"
+          [format]="{ weekday: 'short', day: 'numeric', month: 'short' }"
+        />
+      </hs-form-field>
+      <hs-form-field label="Date of birth" hint="Opens on the year view">
+        <hs-datepicker startView="year" startAt="2008-01-01" max="2015-12-31" />
+      </hs-form-field>
+      <hs-form-field label="Disabled">
+        <hs-datepicker disabled [value]="sessionDate()" />
+      </hs-form-field>
+      <p class="muted">
+        startDate={{ describe(form.controls.startDate.value) }} · trip={{ describe(trip()) }}
+      </p>
+    </form>
+  </section>
+
+  <h2>Organisms</h2>
+  <section class="grid">
+    <hs-teacher-card [teacher]="teacher" (book)="lastSearch.set('Booked ' + $event.name)" />
+    <div class="stack">
+      <hs-session-card [session]="live" featured>
+        <button hs-button variant="outline">Open class room</button>
+        <button hs-button>End session</button>
+      </hs-session-card>
+      <hs-session-card [session]="upcoming">
+        <button hs-button variant="secondary" size="sm">Details</button>
+      </hs-session-card>
+    </div>
+  </section>
+
+  <section class="card stack">
+    <hs-stepper [steps]="steps" [(current)]="step" />
+    <div class="row">
+      <button hs-button variant="outline" size="sm" [disabled]="step() === 0" (click)="step.set(step() - 1)">Back</button>
+      <button hs-button size="sm" [disabled]="step() === steps.length - 1" (click)="step.set(step() + 1)">Continue</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <hs-data-table caption="Students and parents" [columns]="columns" [rows]="accounts">
+      <ng-template hsCell="name" let-row>
+        <span class="who"><hs-avatar [name]="row.name" size="sm" /><strong>{{ row.name }}</strong></span>
+      </ng-template>
+      <ng-template hsCell="status" let-row>
+        <hs-badge [tone]="row.status.tone">{{ row.status.label }}</hs-badge>
+      </ng-template>
+    </hs-data-table>
+  </section>
+
+  <section class="shell">
+    <hs-sidebar-nav title="Admin" mark="H" tone="dark" [items]="adminMenu">Signed in as Omar Fathy</hs-sidebar-nav>
+    <hs-sidebar-nav title="Teacher" mark="H" [items]="adminMenu" />
+  </section>
+</main>

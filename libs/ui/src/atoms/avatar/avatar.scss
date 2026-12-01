@@ -1,0 +1,38 @@
+:host {
+  --size: 40px;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
+  font-size: calc(var(--size) * 0.36);
+  font-weight: var(--hs-font-bold);
+  color: var(--hs-color-primary);
+  background: var(--hs-color-surface-muted);
+  border-radius: 50%;
+}
+
+:host([data-size='sm']) {
+  --size: 32px;
+}
+
+:host([data-size='lg']) {
+  --size: 56px;
+}
+
+:host([data-size='xl']) {
+  --size: 112px;
+}
+
+:host(.has-ring) {
+  border: 4px solid var(--hs-color-accent);
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

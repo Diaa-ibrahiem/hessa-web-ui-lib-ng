@@ -1,0 +1,104 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+// Field look comes from the global `.hs-input` class.
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--hs-space-10);
+  text-align: start;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  :host(.has-clear) & {
+    padding-inline-end: var(--hs-space-48);
+  }
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--hs-color-ink-muted);
+  opacity: 0.8;
+}
+
+.lead,
+.chevron {
+  flex-shrink: 0;
+  color: var(--hs-color-ink-muted);
+}
+
+.chevron {
+  transition: transform var(--hs-duration) var(--hs-ease);
+
+  :host(.is-open) & {
+    transform: rotate(180deg);
+  }
+}
+
+.clear {
+  position: absolute;
+  inset-inline-end: var(--hs-space-8);
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--hs-color-ink-muted);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--hs-color-ink);
+    background: var(--hs-color-surface-muted);
+  }
+}
+
+.panel {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + var(--hs-space-4));
+  z-index: 30;
+  background: var(--hs-color-surface);
+  border: 1px solid var(--hs-color-border);
+  border-radius: var(--hs-radius-lg);
+  box-shadow: var(--hs-shadow-lg);
+  animation: enter var(--hs-duration) var(--hs-ease);
+
+  &.up {
+    top: auto;
+    bottom: calc(100% + var(--hs-space-4));
+  }
+
+  &.end {
+    inset-inline: auto 0;
+  }
+
+  // The panel already draws the card.
+  hs-calendar {
+    border: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

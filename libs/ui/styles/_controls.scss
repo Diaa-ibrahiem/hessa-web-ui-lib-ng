@@ -1,0 +1,61 @@
+@use '../tokens/typography' as hs;
+
+// Native text controls styled by the `hsInput` directive.
+// Kept global (not per component) so a plain <input hsInput> works anywhere.
+$chevron: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5B5A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E";
+
+.hs-input {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--hs-space-12);
+  font: inherit;
+  @include hs.type('body-lg');
+  color: var(--hs-color-ink);
+  background: var(--hs-color-surface);
+  border: 1px solid var(--hs-color-border-strong);
+  border-radius: var(--hs-radius-md);
+  transition:
+    border-color var(--hs-duration) var(--hs-ease),
+    box-shadow var(--hs-duration) var(--hs-ease);
+
+  &::placeholder {
+    color: var(--hs-color-ink-muted);
+    opacity: 0.8;
+  }
+
+  &:hover:not(:disabled, :focus, .is-invalid) {
+    border-color: var(--hs-color-ink-faint);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--hs-color-primary);
+    box-shadow: var(--hs-focus-ring);
+  }
+
+  &.is-invalid {
+    border-color: var(--hs-color-danger);
+  }
+
+  &:disabled {
+    color: var(--hs-color-ink-muted);
+    background: var(--hs-color-surface-muted);
+    cursor: not-allowed;
+  }
+}
+
+textarea.hs-input {
+  resize: vertical;
+  min-height: 96px;
+}
+
+select.hs-input {
+  appearance: none;
+  padding-inline-end: var(--hs-space-40);
+  background: var(--hs-color-surface) url($chevron) no-repeat right 12px center;
+  cursor: pointer;
+
+  [dir='rtl'] & {
+    background-position: left 12px center;
+  }
+}

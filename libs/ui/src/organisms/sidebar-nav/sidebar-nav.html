@@ -1,0 +1,44 @@
+<nav [attr.aria-label]="label()">
+  <div class="top">
+    <a class="brand" [routerLink]="home()">
+      @if (mark()) {
+        <span class="mark" aria-hidden="true">{{ mark() }}</span>
+      }
+      {{ title() }}
+    </a>
+    <button
+      type="button"
+      class="toggle"
+      [attr.aria-label]="label()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="menuId"
+      (click)="open.set(!open())"
+    >
+      <hs-icon [name]="open() ? 'close' : 'menu'" />
+    </button>
+  </div>
+
+  <ul [id]="menuId" [class.is-open]="open()">
+    @for (item of items(); track item.label) {
+      <li>
+        <a
+          [routerLink]="item.link"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          (click)="open.set(false)"
+        >
+          @if (item.icon) {
+            <hs-icon [name]="item.icon" />
+          }
+          <span class="label">{{ item.label }}</span>
+          @if (item.badge) {
+            <span class="count">{{ item.badge }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+
+  <div class="footer"><ng-content /></div>
+</nav>

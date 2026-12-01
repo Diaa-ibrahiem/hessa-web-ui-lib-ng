@@ -1,0 +1,31 @@
+{
+  "name": "@hessa/ui",
+  "version": "0.1.0",
+  "description": "Hessa's Angular 21 design system: design tokens and accessible, RTL-ready standalone components (forms, dropdown, calendar, datepicker, data table, navigation) built on signals.",
+  "keywords": [
+    "angular",
+    "design-system",
+    "ui-components",
+    "signals",
+    "rtl",
+    "arabic",
+    "accessibility",
+    "datepicker",
+    "hessa"
+  ],
+  "peerDependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
+    "@angular/router": "^21.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "exports": {
+    "./styles": { "sass": "./styles/index.scss" },
+    "./tokens": { "sass": "./tokens/index.scss" },
+    "./tokens/typography": { "sass": "./tokens/_typography.scss" }
+  },
+  "sideEffects": ["*.scss", "*.css"]
+}

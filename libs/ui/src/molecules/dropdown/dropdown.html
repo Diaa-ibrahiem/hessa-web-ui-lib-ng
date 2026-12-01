@@ -1,0 +1,124 @@
+<button
+  #trigger
+  type="button"
+  class="hs-input trigger"
+  role="combobox"
+  aria-haspopup="listbox"
+  [id]="id()"
+  [class.is-invalid]="invalid()"
+  [disabled]="isDisabled()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="listId"
+  [attr.aria-activedescendant]="searchable() ? null : activeId()"
+  [attr.aria-invalid]="invalid() || null"
+  [attr.aria-describedby]="describedBy()"
+  (click)="toggle()"
+  (keydown)="onTriggerKeydown($event)"
+  (blur)="onTriggerBlur()"
+>
+  @if (multiple() && tags().length) {
+    <span class="value tags">
+      @for (option of tags(); track $index) {
+        <span class="tag">{{ option.label }}</span>
+      }
+      @if (hiddenTags()) {
+        <span class="tag more">+{{ hiddenTags() }}</span>
+      }
+    </span>
+  } @else if (!multiple() && selected(); as option) {
+    @if (option.icon) {
+      <hs-icon class="lead" [name]="option.icon" [size]="18"/>
+    }
+    <span class="value">{{ option.label }}</span>
+  } @else {
+    <span class="value placeholder">{{ placeholder() }}</span>
+  }
+  <hs-icon class="chevron" name="chevron-down" [size]="18"/>
+</button>
+
+@if (open()) {
+  <div class="panel" [class.up]="dropUp()">
+    @if (searchable()) {
+      <div class="search">
+        <hs-icon class="search-icon" name="search" [size]="16"/>
+        <input
+          #search
+          class="hs-input"
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          [attr.aria-label]="searchPlaceholder()"
+          [attr.aria-controls]="listId"
+          [attr.aria-activedescendant]="activeId()"
+          [placeholder]="searchPlaceholder()"
+          [value]="query()"
+          (input)="onSearch(search.value)"
+          (keydown)="onListKeydown($event)"
+        />
+      </div>
+    }
+
+    <ul
+      role="listbox"
+      [id]="listId"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-labelledby]="ariaLabel() ? null : id()"
+      [attr.aria-multiselectable]="multiple() || null"
+      (mousedown)="$event.preventDefault()"
+    >
+      @for (option of filtered(); track $index; let i = $index) {
+        <li
+          role="option"
+          [id]="optionId(i)"
+          [class.active]="i === activeIndex()"
+          [attr.aria-selected]="isSelected(option)"
+          [attr.aria-disabled]="option.disabled || null"
+          (click)="choose(option)"
+          (pointermove)="!option.disabled && activeIndex.set(i)"
+        >
+          @if (multiple()) {
+            <span class="box" aria-hidden="true">
+              @if (isSelected(option)) {
+                <hs-icon name="check" [size]="14"/>
+              }
+            </span>
+          }
+          @if (option.icon) {
+            <hs-icon class="lead" [name]="option.icon" [size]="18"/>
+          }
+          <span class="text">
+            <span class="label">{{ option.label }}</span>
+            @if (option.description) {
+              <span class="description">{{ option.description }}</span>
+            }
+          </span>
+          @if (!multiple() && isSelected(option)) {
+            <hs-icon class="check" name="check" [size]="16"/>
+          }
+        </li>
+      } @empty {
+        <li class="empty" role="presentation">{{ emptyText() }}</li>
+      }
+    </ul>
+
+    @if (multiple()) {
+      <!-- mousedown is cancelled so focus stays on the trigger / search box -->
+      <div class="actions" (mousedown)="$event.preventDefault()">
+        <span class="count">{{ selectedOptions().length }} / {{ options().length }}</span>
+        <button type="button" class="action" tabindex="-1" (click)="selectAll()">{{ selectAllLabel() }}</button>
+        <button
+          type="button"
+          class="action"
+          tabindex="-1"
+          [disabled]="!selectedOptions().length"
+          (click)="clear()"
+        >
+          {{ clearLabel() }}
+        </button>
+      </div>
+    }
+  </div>
+}

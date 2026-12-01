@@ -1,0 +1,47 @@
+@use '../tokens/typography' as hs;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hs-font-sans);
+  @include hs.type('body-lg');
+  color: var(--hs-color-ink);
+  background: var(--hs-color-surface-subtle);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--hs-color-primary);
+
+  &:hover {
+    color: var(--hs-color-primary-hover);
+  }
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--hs-focus-ring);
+}
+
+.hs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

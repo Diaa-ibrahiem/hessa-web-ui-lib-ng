@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+:host(.is-raised) form {
+  padding: var(--hs-space-12);
+  background: var(--hs-color-surface);
+  border-radius: var(--hs-radius-xl);
+  box-shadow: var(--hs-shadow-md);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hs-space-12);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex: 2 1 240px;
+}
+
+.icon {
+  position: absolute;
+  inset-inline-start: var(--hs-space-12);
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--hs-color-ink-muted);
+  pointer-events: none;
+}
+
+input {
+  padding-inline-start: var(--hs-space-40);
+}
+
+// Match the input height so the row lines up.
+button {
+  min-height: 46px;
+}

@@ -1,0 +1,105 @@
+:host {
+  --bg: var(--hs-color-accent);
+  --fg: var(--hs-color-on-accent);
+  --bg-hover: var(--hs-color-accent-hover);
+  --border: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hs-space-8);
+  min-height: 44px;
+  padding: 0 var(--hs-space-20);
+  font: inherit;
+  font-weight: var(--hs-font-semibold);
+  line-height: 1.2;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--hs-radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--hs-duration) var(--hs-ease),
+    color var(--hs-duration) var(--hs-ease);
+
+  &:hover {
+    color: var(--fg);
+    background: var(--bg-hover);
+  }
+
+  &[disabled],
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+:host([data-variant='primary']) {
+  font-weight: var(--hs-font-bold);
+}
+
+:host([data-variant='secondary']) {
+  --bg: var(--hs-color-primary);
+  --fg: var(--hs-color-on-primary);
+  --bg-hover: var(--hs-color-primary-soft);
+}
+
+:host([data-variant='outline']) {
+  --bg: var(--hs-color-surface);
+  --fg: var(--hs-color-primary);
+  --bg-hover: var(--hs-color-surface-muted);
+  --border: var(--hs-color-primary);
+}
+
+:host([data-variant='ghost']) {
+  --bg: transparent;
+  --fg: var(--hs-color-primary);
+  --bg-hover: var(--hs-color-surface-muted);
+}
+
+:host([data-variant='danger']) {
+  --bg: var(--hs-color-danger);
+  --fg: var(--hs-color-on-primary);
+  --bg-hover: color-mix(in srgb, var(--hs-color-danger) 85%, black);
+}
+
+:host([data-size='sm']) {
+  min-height: 36px;
+  padding: 0 var(--hs-space-14);
+  font-size: var(--hs-text-md);
+}
+
+:host([data-size='lg']) {
+  min-height: 52px;
+  padding: 0 var(--hs-space-24);
+  font-size: var(--hs-text-xl);
+  border-radius: var(--hs-radius-lg);
+}
+
+:host(.is-block) {
+  display: flex;
+  width: 100%;
+}
+
+:host(.is-loading) {
+  cursor: progress;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
